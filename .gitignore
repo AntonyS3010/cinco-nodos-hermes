@@ -1,0 +1,6 @@
+*.env
+*.pass
+*.key
+id_*
+.my.cnf
+*.tmp
