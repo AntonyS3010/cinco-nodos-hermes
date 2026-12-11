@@ -1,7 +1,109 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cinco nodos Hermes | Proyecto final</title><style>
-:root{font-family:system-ui,sans-serif;color:#162832;background:#f5f8f7;line-height:1.6}body{margin:0}main,footer,.head{max-width:64rem;margin:auto;padding:1.25rem}header{background:#123138;color:#fff;border-bottom:.35rem solid #2e947d}.head{padding-block:2.7rem}h1{font-size:clamp(2.1rem,6vw,3.5rem);margin:.2rem 0;line-height:1.1}h2{line-height:1.2;margin-top:1.7rem}.head p{max-width:61ch;margin-bottom:0}.course{color:#c2eadd}a{color:#005d50;text-underline-offset:.25em}a:focus-visible{outline:2px solid #005d50;outline-offset:4px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.9rem;list-style:none;padding:0}.grid li{background:white;border:1px solid #d7e4df;border-radius:.65rem;padding:1rem}.grid p{margin:.45rem 0 0}.grid a{font-weight:700}.pending{background:#e9f4ef;border-left:4px solid #2e947d;padding:.8rem 1.2rem}.pending h2{margin:.2rem 0}.pending p{margin:.55rem 0}footer{border-top:1px solid #d7e4df;font-size:.9rem}</style></head>
-<body><header><div class="head"><div class="course">Universidad Privada de Tacna · Sistemas Operativos I · Unidad III</div><h1>Cinco nodos Hermes</h1><p>Administración y monitoreo de cinco nodos Linux mediante Hermes Agent y OpenClaw. Repositorio de materiales del proyecto final de la Semana 17.</p></div></header>
-<main><section aria-labelledby="materiales"><h2 id="materiales">Materiales del proyecto</h2><ul class="grid"><li><a href="https://github.com/AntonyS3010/cinco-nodos-hermes/blob/main/diseno/Documento_Diseno_II_Unidad.pdf">Documento de diseño · PDF</a><p>Arquitectura, requerimientos, red, seguridad y plan de implementación.</p></li><li><a href="https://github.com/AntonyS3010/cinco-nodos-hermes/blob/main/diseno/Documento_Diseno_II_Unidad.docx">Documento de diseño · Word</a><p>Versión editable del diseño de la II Unidad.</p></li><li><a href="https://github.com/AntonyS3010/cinco-nodos-hermes/tree/main/diseno/diagramas">Diagramas del proyecto</a><p>Arquitectura, red, seguridad, despliegue y gestión de incidentes.</p></li><li><a href="https://github.com/AntonyS3010/cinco-nodos-hermes/tree/main/implementacion/scripts">Código y scripts de los nodos</a><p>Script común y cinco scripts para los servicios de Debian 13.</p></li><li><a href="https://github.com/AntonyS3010/cinco-nodos-hermes/blob/main/investigacion/informe/Ensayo_Cientifico_OpenClaw_Hermes_5_Nodos.docx">Ensayo científico · Word</a><p>Revisión bibliográfica y propuesta de validación.</p></li><li><a href="https://github.com/AntonyS3010/cinco-nodos-hermes/blob/main/investigacion/matriz_revision/Matriz_Fuentes_OpenClaw_Hermes_5_Nodos.xlsx">Matriz de fuentes · Excel</a><p>Trazabilidad de 31 referencias.</p></li><li><a href="https://github.com/AntonyS3010/cinco-nodos-hermes/blob/main/diseno/plan_pruebas/plan_pruebas.md">Plan de pruebas</a><p>Diez casos de prueba y criterios de aceptación.</p></li></ul></section>
-<section class="pending" aria-labelledby="avance"><h2 id="avance">Estado de la implementación</h2><p>El repositorio contiene el diseño y los scripts de preparación de los cinco nodos. La integración del servidor central y las pruebas de recuperación están pendientes de validación. Esta página se actualizará con el artículo IMRD, los manuales, la presentación y las evidencias conforme estén disponibles.</p></section></main>
-<footer><a href="https://github.com/AntonyS3010/cinco-nodos-hermes">Repositorio de la entrega</a> · <a href="https://github.com/Christian-sss/cinco-nodos-hermes">Repositorio original del equipo</a></footer></body></html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cinco nodos Hermes | Proyecto final de la Unidad III</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; background: #f5f7f6; color: #18333a }
+    header { background: #123138; color: white; border-bottom: 4px solid #4dbe9e }
+    .wrap { width: min(100% - 2rem, 66rem); margin: auto }
+    header .wrap { padding-block: 1.8rem }
+    header small { color: #b6e6d9; font-weight: 600 }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.04em; margin: .3rem 0; line-height: 1.15 }
+    h2 { font-size: 1.45rem; margin: 1.6rem 0 .8rem }
+    h3 { font-size: 1.08rem; margin: 0 }
+    p { margin: 0 }
+    a, summary { color: #006550; font-weight: 600; text-underline-offset: .2em }
+    :focus-visible { outline: 3px solid #ca7621; outline-offset: 4px }
+    .items { background: white; border: 1px solid #d6e2df; border-radius: .8rem }
+    article { display: grid; grid-template-columns: 14rem 1fr auto; gap: .9rem; align-items: baseline; padding: 1rem 1.2rem }
+    article + article { border-top: 1px solid #dfe7e5 }
+    article p { color: #42575c; font-size: .95rem }
+    .status { font-size: .8rem; font-weight: 650; color: #765020; background: #fff2d9; border-radius: 1rem; padding: .2rem .7rem }
+    .partial { color: #005746; background: #ddf3eb }
+    summary { cursor: pointer; font-size: .95rem }
+    details p { margin: .6rem 0 }
+    .links { padding: 0; display: grid; gap: .6rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(16rem,100%),1fr)); list-style: none }
+    footer { border-top: 1px solid #cfdfda; padding-block: 1.2rem; margin-top: 2rem; font-size: .9rem }
+    @media(max-width: 790px) {
+      article { grid-template-columns: 1fr auto; gap: .5rem; padding: .9rem }
+      article > div { grid-column: 1 / -1; grid-row: 2 }
+      .status { grid-column: 2; grid-row: 1 }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <small>Universidad Privada de Tacna · Sistemas Operativos I · Semana 17</small>
+    <h1>Cinco nodos Hermes</h1>
+    <p>Administración y monitoreo de cinco nodos Linux con Hermes Agent y OpenClaw</p>
+  </div>
+</header>
+<main class="wrap">
+  <section aria-labelledby="entregables">
+    <h2 id="entregables">Entregables del proyecto final · Unidad III</h2>
+    <div class="items">
+      <article id="pdfs">
+        <h3>PDFs · mínimo 80</h3>
+        <div><p>1 PDF disponible en el repositorio. La colección de artículos sigue pendiente.</p>
+          <a href="https://github.com/AntonyS3010/cinco-nodos-hermes/blob/main/diseno/Documento_Diseno_II_Unidad.pdf">Diseño de la solución (30 páginas)</a></div>
+        <span class="status">Parcial</span>
+      </article>
+      <article id="proyecto">
+        <h3>Proyecto</h3>
+        <div><p>Preparación de los cinco nodos en Debian 13. Falta validar la integración del servidor central.</p>
+          <a href="https://github.com/AntonyS3010/cinco-nodos-hermes">Ver proyecto</a> · <a href="https://github.com/AntonyS3010/cinco-nodos-hermes/tree/main/implementacion/scripts">Abrir los seis scripts</a></div>
+        <span class="status partial">En desarrollo</span>
+      </article>
+      <article id="articulo">
+        <h3>Artículo IMRD</h3>
+        <div><p>Introducción, métodos, resultados y discusión de las pruebas de recuperación.</p></div>
+        <span class="status">Pendiente</span>
+      </article>
+      <article id="despliegue">
+        <h3>Manual de despliegue</h3>
+        <div><p>Instalación, configuración y comprobación del servidor central y los cinco nodos.</p></div>
+        <span class="status">Pendiente</span>
+      </article>
+      <article id="usuario">
+        <h3>Manual de usuario</h3>
+        <div><p>Consultas, alertas y aprobaciones en Telegram según el rol del usuario.</p></div>
+        <span class="status">Pendiente</span>
+      </article>
+      <article id="presentacion">
+        <h3>Presentación</h3>
+        <div><p>Diapositivas para la sustentación del proyecto.</p></div>
+        <span class="status">Pendiente</span>
+      </article>
+      <article id="evidencias">
+        <h3>Otras evidencias del proyecto</h3>
+        <div>
+          <details>
+            <summary>Ver comprobación de sintaxis de los scripts</summary>
+            <p>En la revisión del código de la versión <a href="https://github.com/Christian-sss/cinco-nodos-hermes/commit/02d9ce6c6f82a920d4f7f953d702b4e759495d5b">02d9ce6</a>, Bash aceptó los seis archivos sin errores de sintaxis. Se aplicó <code>bash -n</code> a cada archivo.</p>
+            <p>Archivos revisados: comun.sh, nodo1-apache.sh, nodo2-nginx.sh, nodo3-mariadb.sh, nodo4-postgres.sh y nodo5-docker.sh.</p>
+          </details>
+          <p>Faltan las capturas del laboratorio y los tiempos de detección y recuperación.</p>
+        </div>
+        <span class="status">Parcial</span>
+      </article>
+    </div>
+  </section>
+  <section aria-labelledby="apoyo">
+    <h2 id="apoyo">Material complementario</h2>
+    <ul class="links">
+      <li><a href="https://github.com/AntonyS3010/cinco-nodos-hermes/blob/main/diseno/Documento_Diseno_II_Unidad.docx">Diseño de la II Unidad · Word</a></li>
+      <li><a href="https://github.com/AntonyS3010/cinco-nodos-hermes/tree/main/diseno/diagramas">Diagramas de la solución</a></li>
+      <li><a href="https://github.com/AntonyS3010/cinco-nodos-hermes/blob/main/diseno/requerimientos/requerimientos.md">Requerimientos</a></li>
+      <li><a href="https://github.com/AntonyS3010/cinco-nodos-hermes/blob/main/investigacion/informe/Ensayo_Cientifico_OpenClaw_Hermes_5_Nodos.docx">Ensayo científico · Word</a></li>
+      <li><a href="https://github.com/AntonyS3010/cinco-nodos-hermes/blob/main/investigacion/matriz_revision/Matriz_Fuentes_OpenClaw_Hermes_5_Nodos.xlsx">Matriz de 31 fuentes · Excel</a></li>
+      <li><a href="https://github.com/AntonyS3010/cinco-nodos-hermes/blob/main/diseno/plan_pruebas/plan_pruebas.md">Plan de pruebas</a></li>
+    </ul>
+  </section>
+  <footer><a href="https://github.com/Christian-sss/cinco-nodos-hermes">Repositorio original del equipo</a></footer>
+</main>
+</body>
+</html>
